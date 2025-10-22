@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saify TT House - Premium Table Tennis Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen active">
+        <div class="container">
+            <div class="welcome-content">
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <div class="logo-animation">
+                        <div class="tt-ball">🏓</div>
+                        <div class="ripple"></div>
+                    </div>
+                    <h1 class="brand-title">Saify TT House</h1>
+                    <p class="brand-subtitle">Premium Table Tennis Experience</p>
+                    <div class="rate-badge">
+                        <span class="rate">₹100</span>
+                        <span class="rate-unit">/hour</span>
+                    </div>
+                </div>
+
+                <!-- Owner Information Cards -->
+                <div class="owners-section">
+                    <h2 class="section-title">Meet Our Owners</h2>
+                    <div class="owners-container">
+                        <div class="owner-card glass-card">
+                            <div class="owner-avatar">
+                                <div class="avatar-icon">👨‍💼</div>
+                            </div>
+                            <div class="owner-info">
+                                <h3 class="owner-name">Mohammed Sakhi</h3>
+                                <p class="owner-role">Owner & Manager</p>
+                                <a href="tel:8905452053" class="contact-btn primary-btn">
+                                    <span class="btn-icon">📞</span>
+                                    <span>8905452053</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="owner-card glass-card">
+                            <div class="owner-avatar">
+                                <div class="avatar-icon">👨‍💼</div>
+                            </div>
+                            <div class="owner-info">
+                                <h3 class="owner-name">Muffadal Borigamwala</h3>
+                                <p class="owner-role">Owner & Manager</p>
+                                <a href="tel:9660425753" class="contact-btn primary-btn">
+                                    <span class="btn-icon">📞</span>
+                                    <span>9660425753</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="actions-section">
+                    <h2 class="section-title">What would you like to do?</h2>
+                    <div class="action-cards">
+                        <button class="action-card" onclick="showBookingScreen()">
+                            <div class="action-icon book-icon">📅</div>
+                            <h3>Book Table</h3>
+                            <p>Reserve your premium table tennis session</p>
+                        </button>
+
+                        <button class="action-card" onclick="showCancellationScreen()">
+                            <div class="action-icon cancel-icon">❌</div>
+                            <h3>Cancel Booking</h3>
+                            <p>Cancel or modify your existing booking</p>
+                        </button>
+
+                        <button class="action-card" onclick="showDashboardLogin()">
+                            <div class="action-icon dashboard-icon">📊</div>
+                            <h3>Owner Panel</h3>
+                            <p>Access management dashboard</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Screen -->
+    <div id="booking-screen" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <button class="back-btn" onclick="showWelcomeScreen()">
+                    <span class="back-icon">←</span>
+                    <span>Back</span>
+                </button>
+                <h2 class="screen-title">Book Your Table</h2>
+            </div>
+
+            <div class="booking-container">
+                <!-- Booking Form -->
+                <div class="form-card glass-card">
+                    <div class="card-header">
+                        <h3>Book Your Session</h3>
+                        <p>Fill in the details to reserve your table</p>
+                    </div>
+
+                    <form id="booking-form" class="booking-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Date</label>
+                                <input type="date" id="booking-date" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Time Slot</label>
+                                <select id="booking-time" class="form-input" required>
+                                    <option value="">Select time</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Duration</label>
+                                <select id="booking-duration" class="form-input" required>
+                                    <option value="">Select duration</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Payment Method</label>
+                                <select id="payment-method" class="form-input" required>
+                                    <option value="">Select payment</option>
+                                    <option value="cash">💵 Cash Payment</option>
+                                    <option value="upi">📱 UPI Payment</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label class="form-label">Player Name</label>
+                                <input type="text" id="player-name" class="form-input" placeholder="Enter your full name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label class="form-label">Phone Number <span class="optional-tag">(Optional - for booking cancellation)</span></label>
+                                <input type="tel" id="player-phone" class="form-input" placeholder="10-digit mobile number">
+                            </div>
+                        </div>
+
+                        <!-- Booking Summary -->
+                        <div class="booking-summary">
+                            <h4>Booking Summary</h4>
+                            <div id="booking-details" class="summary-details">
+                                <div class="summary-item">
+                                    <span>Select your booking details above</span>
+                                </div>
+                            </div>
+                            <div class="total-amount">
+                                <span>Total Amount: </span>
+                                <span class="amount">₹<span id="total-cost">0</span></span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn primary-btn">
+                            <span class="btn-icon">🚀</span>
+                            <span>Proceed to Payment</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Policy Card -->
+                <div class="policy-card glass-card">
+                    <div class="card-header">
+                        <h4>📋 Cancellation Policy</h4>
+                    </div>
+                    <div class="policy-content">
+                        <div class="policy-item">
+                            <div class="policy-badge free">FREE</div>
+                            <div class="policy-text">
+                                <strong>Free Cancellation</strong>
+                                <p>Cancel up to 2 hours before your booking time</p>
+                            </div>
+                        </div>
+                        <div class="policy-item">
+                            <div class="policy-badge partial">50%</div>
+                            <div class="policy-text">
+                                <strong>Partial Refund</strong>
+                                <p>Within 2 hours of booking time</p>
+                            </div>
+                        </div>
+                        <div class="policy-item">
+                            <div class="policy-badge no-refund">NO</div>
+                            <div class="policy-text">
+                                <strong>No Refund</strong>
+                                <p>After booking time has passed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancellation Screen -->
+    <div id="cancellation-screen" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <button class="back-btn" onclick="showWelcomeScreen()">
+                    <span class="back-icon">←</span>
+                    <span>Back</span>
+                </button>
+                <h2 class="screen-title">Cancel Booking</h2>
+            </div>
+
+            <div class="cancellation-container">
+                <div class="search-card glass-card">
+                    <div class="card-header">
+                        <h3>Find Your Booking</h3>
+                        <p>Search using your Booking ID or Phone Number</p>
+                    </div>
+
+                    <div class="search-form">
+                        <div class="form-group">
+                            <label class="form-label">Booking ID</label>
+                            <input type="text" id="search-booking-id" class="form-input" placeholder="e.g., STT001">
+                        </div>
+
+                        <div class="divider">
+                            <span>OR</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" id="search-phone" class="form-input" placeholder="10-digit mobile number">
+                        </div>
+
+                        <button type="button" class="search-btn primary-btn" onclick="searchBookingForCancellation()">
+                            <span class="btn-icon">🔍</span>
+                            <span>Search Booking</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="booking-search-results" class="search-results">
+                    <!-- Results will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Login Screen -->
+    <div id="dashboard-login-screen" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <button class="back-btn" onclick="showWelcomeScreen()">
+                    <span class="back-icon">←</span>
+                    <span>Back</span>
+                </button>
+                <h2 class="screen-title">Owner Login</h2>
+            </div>
+
+            <div class="login-container">
+                <div class="login-card glass-card">
+                    <div class="card-header">
+                        <div class="login-icon">🔐</div>
+                        <h3>Access Dashboard</h3>
+                        <p>Enter your credentials to manage bookings</p>
+                    </div>
+
+                    <form id="login-form" class="login-form">
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="owner-password" class="form-input" placeholder="Enter owner password" required>
+                        </div>
+
+                        <button type="submit" class="login-btn primary-btn">
+                            <span class="btn-icon">🚪</span>
+                            <span>Login to Dashboard</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <button class="back-btn" onclick="showWelcomeScreen()">
+                    <span class="back-icon">←</span>
+                    <span>Back</span>
+                </button>
+                <h2 class="screen-title">Owner Dashboard</h2>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="total-bookings">0</div>
+                            <div class="stat-label">Total Bookings</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-content">
+                            <div class="stat-number">₹<span id="total-revenue">0</span></div>
+                            <div class="stat-label">Total Revenue</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="active-bookings">0</div>
+                            <div class="stat-label">Active Bookings</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon">❌</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="cancelled-bookings">0</div>
+                            <div class="stat-label">Cancelled</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls-section">
+                <div class="controls-card glass-card">
+                    <div class="control-group">
+                        <select id="status-filter" class="form-input">
+                            <option value="">All Bookings</option>
+                            <option value="active">Active</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="completed">Completed</option>
+                        </select>
+
+                        <input type="text" id="dashboard-search" class="form-input" placeholder="Search bookings...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookings List -->
+            <div id="dashboard-bookings-list" class="bookings-section">
+                <!-- Bookings will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal hidden">
+        <div class="modal-backdrop" onclick="closePaymentModal()"></div>
+        <div class="modal-container glass-card">
+            <div class="modal-header">
+                <h3>Complete Payment</h3>
+                <button class="modal-close" onclick="closePaymentModal()">×</button>
+            </div>
+
+            <div class="modal-content">
+                <!-- Cash Payment -->
+                <div id="cash-payment" class="payment-method hidden">
+                    <div class="payment-header">
+                        <div class="payment-icon">💵</div>
+                        <h4>Cash Payment</h4>
+                        <p>Pay ₹<span id="cash-amount">0</span> at the facility</p>
+                    </div>
+
+                    <div class="payment-instructions">
+                        <h5>Instructions:</h5>
+                        <ul>
+                            <li>Visit Saify TT House at your scheduled time</li>
+                            <li>Pay ₹<span id="cash-amount-text">0</span> in cash</li>
+                            <li>Contact our owners for any assistance:</li>
+                        </ul>
+
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <strong>Mohammed Sakhi:</strong>
+                                <a href="tel:8905452053">8905452053</a>
+                            </div>
+                            <div class="contact-item">
+                                <strong>Muffadal Borigamwala:</strong>
+                                <a href="tel:9660425753">9660425753</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPI Payment -->
+                <div id="upi-payment" class="payment-method hidden">
+                    <div class="payment-header">
+                        <div class="payment-icon">📱</div>
+                        <h4>UPI Payment</h4>
+                        <p>Scan QR code to pay ₹<span id="upi-amount">0</span></p>
+                    </div>
+
+                    <div class="qr-section">
+                        <div class="qr-code">
+                            <div class="qr-placeholder">
+                                <div class="qr-grid"></div>
+                                <div class="qr-info">
+                                    <p><strong>saify.tt@paytm</strong></p>
+                                    <p>Saify TT House</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-instructions">
+                        <h5>Steps to Pay:</h5>
+                        <ol>
+                            <li>Open any UPI app (PhonePe, Google Pay, Paytm)</li>
+                            <li>Scan the QR code above</li>
+                            <li>Enter amount: ₹<span id="upi-amount-text">0</span></li>
+                            <li>Complete the payment</li>
+                            <li>Show confirmation to owner</li>
+                        </ol>
+
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <strong>Mohammed Sakhi:</strong>
+                                <a href="tel:8905452053">8905452053</a>
+                            </div>
+                            <div class="contact-item">
+                                <strong>Muffadal Borigamwala:</strong>
+                                <a href="tel:9660425753">9660425753</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Preview -->
+                <div class="booking-preview">
+                    <h5>Booking Details:</h5>
+                    <div id="booking-confirmation-preview" class="preview-content">
+                        <!-- Details will be populated -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="cancel-btn secondary-btn" onclick="closePaymentModal()">Cancel</button>
+                <button class="confirm-btn primary-btn" onclick="completeBooking()">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-backdrop" onclick="closeSuccessModal()"></div>
+        <div class="modal-container glass-card">
+            <div class="modal-header">
+                <h3 id="success-title">Success!</h3>
+                <button class="modal-close" onclick="closeSuccessModal()">×</button>
+            </div>
+
+            <div class="modal-content">
+                <div class="success-content">
+                    <div class="success-icon">✅</div>
+                    <p id="success-message">Your request has been processed successfully.</p>
+
+                    <div id="success-details" class="success-details">
+                        <!-- Details will be populated -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="continue-btn primary-btn" onclick="closeSuccessModal()">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancellation Modal -->
+    <div id="cancellation-modal" class="modal hidden">
+        <div class="modal-backdrop" onclick="closeCancellationModal()"></div>
+        <div class="modal-container glass-card">
+            <div class="modal-header">
+                <h3>Confirm Cancellation</h3>
+                <button class="modal-close" onclick="closeCancellationModal()">×</button>
+            </div>
+
+            <div class="modal-content">
+                <div class="cancellation-content">
+                    <div class="warning-icon">⚠️</div>
+                    <h4>Are you sure you want to cancel this booking?</h4>
+
+                    <div id="cancellation-details" class="cancellation-details">
+                        <!-- Details will be populated -->
+                    </div>
+
+                    <div class="refund-info">
+                        <div class="refund-item">
+                            <span>Original Amount:</span>
+                            <span>₹<span id="original-amount">0</span></span>
+                        </div>
+                        <div class="refund-item total">
+                            <span>Refund Amount:</span>
+                            <span>₹<span id="refund-amount">0</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="keep-btn secondary-btn" onclick="closeCancellationModal()">Keep Booking</button>
+                <button class="cancel-booking-btn danger-btn" onclick="confirmCancellation()">Cancel Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+
+</html>
